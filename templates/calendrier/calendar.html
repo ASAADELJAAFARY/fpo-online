@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+{% block title %}Calendrier des examens{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="relative bg-gradient-to-br from-primary-800 via-primary-700 to-primary-900 py-20 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-20 -right-20 w-60 h-60 bg-sand-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-primary-400/10 rounded-full blur-2xl"></div>
+        <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 32px 32px;"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-sand-300 text-sm font-medium mb-5 backdrop-blur-sm">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i> Planification
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Calendrier Academique</h1>
+        <p class="text-blue-200/70 max-w-lg mx-auto">Examens et resultats -- Compteur en temps reel</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-16 bg-surface-light dark:bg-gray-950 min-h-[60vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- LICENCE -->
+            <div class="reveal-left">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center shadow-md">
+                        <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-primary-900 dark:text-white">Licence</h2>
+                </div>
+
+                {% if licence_events %}
+                <div class="space-y-4" id="licence-events-container">
+                    {% for event in licence_events %}
+                    <div class="premium-card p-5" data-event-id="{{ event.id }}">
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold
+                                    {% if event.event_type == 'examen' %}bg-accent-100 dark:bg-accent-600/15 text-accent-600 dark:text-accent-400
+                                    {% elif event.event_type == 'resultats' %}bg-primary-100 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400
+                                    {% else %}bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300{% endif %}">
+                                    <i data-lucide="{% if event.event_type == 'examen' %}clipboard-check{% elif event.event_type == 'resultats' %}bar-chart-3{% else %}pin{% endif %}" class="w-3 h-3"></i>
+                                    {{ event.get_event_type_display }}
+                                </span>
+                                <h3 class="mt-2 font-bold text-primary-900 dark:text-white">{{ event.title }}</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 flex items-center gap-1.5">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                    {{ event.date|date:"l d F Y" }}
+                                </p>
+                            </div>
+                        </div>
+
+                        {% if not event.is_past %}
+                        <div class="countdown-display flex items-center gap-2" id="countdown-{{ event.id }}">
+                            <div class="countdown-box bg-primary-50 dark:bg-primary-900/20 rounded-xl p-2.5">
+                                <div class="countdown-days text-2xl font-bold text-primary-700 dark:text-primary-300 count-up">--</div>
+                                <div class="text-xs text-gray-500">Jours</div>
+                            </div>
+                            <span class="text-primary-400 font-bold">:</span>
+                            <div class="countdown-box bg-primary-50 dark:bg-primary-900/20 rounded-xl p-2.5">
+                                <div class="countdown-hours text-2xl font-bold text-primary-700 dark:text-primary-300">--</div>
+                                <div class="text-xs text-gray-500">Heures</div>
+                            </div>
+                            <span class="text-primary-400 font-bold">:</span>
+                            <div class="countdown-box bg-primary-50 dark:bg-primary-900/20 rounded-xl p-2.5">
+                                <div class="countdown-minutes text-2xl font-bold text-primary-700 dark:text-primary-300">--</div>
+                                <div class="text-xs text-gray-500">Minutes</div>
+                            </div>
+                            <span class="text-primary-400 font-bold">:</span>
+                            <div class="countdown-box bg-primary-50 dark:bg-primary-900/20 rounded-xl p-2.5">
+                                <div class="countdown-seconds text-2xl font-bold text-sand-500">--</div>
+                                <div class="text-xs text-gray-500">Secondes</div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-50 dark:bg-green-900/15 text-green-700 dark:text-green-400 text-sm font-medium">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Termine
+                        </div>
+                        {% endif %}
+
+                        {% if event.description %}
+                        <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">{{ event.description }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="premium-card flex flex-col items-center justify-center py-14 text-gray-400 text-center">
+                    <i data-lucide="inbox" class="w-10 h-10 mb-3"></i>
+                    <p class="font-medium">Aucune information disponible pour le moment</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- MASTER -->
+            <div class="reveal-right">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center shadow-md">
+                        <i data-lucide="trophy" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-primary-900 dark:text-white">Master</h2>
+                </div>
+
+                {% if master_events %}
+                <div class="space-y-4" id="master-events-container">
+                    {% for event in master_events %}
+                    <div class="premium-card p-5" data-event-id="{{ event.id }}">
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold
+                                    {% if event.event_type == 'examen' %}bg-accent-100 dark:bg-accent-600/15 text-accent-600 dark:text-accent-400
+                                    {% elif event.event_type == 'resultats' %}bg-primary-100 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400
+                                    {% else %}bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300{% endif %}">
+                                    <i data-lucide="{% if event.event_type == 'examen' %}clipboard-check{% elif event.event_type == 'resultats' %}bar-chart-3{% else %}pin{% endif %}" class="w-3 h-3"></i>
+                                    {{ event.get_event_type_display }}
+                                </span>
+                                <h3 class="mt-2 font-bold text-primary-900 dark:text-white">{{ event.title }}</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 flex items-center gap-1.5">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                    {{ event.date|date:"l d F Y" }}
+                                </p>
+                            </div>
+                        </div>
+
+                        {% if not event.is_past %}
+                        <div class="countdown-display flex items-center gap-2" id="countdown-{{ event.id }}">
+                            <div class="countdown-box bg-accent-50 dark:bg-accent-600/10 rounded-xl p-2.5">
+                                <div class="countdown-days text-2xl font-bold text-accent-600 dark:text-accent-400 count-up">--</div>
+                                <div class="text-xs text-gray-500">Jours</div>
+                            </div>
+                            <span class="text-accent-400 font-bold">:</span>
+                            <div class="countdown-box bg-accent-50 dark:bg-accent-600/10 rounded-xl p-2.5">
+                                <div class="countdown-hours text-2xl font-bold text-accent-600 dark:text-accent-400">--</div>
+                                <div class="text-xs text-gray-500">Heures</div>
+                            </div>
+                            <span class="text-accent-400 font-bold">:</span>
+                            <div class="countdown-box bg-accent-50 dark:bg-accent-600/10 rounded-xl p-2.5">
+                                <div class="countdown-minutes text-2xl font-bold text-accent-600 dark:text-accent-400">--</div>
+                                <div class="text-xs text-gray-500">Minutes</div>
+                            </div>
+                            <span class="text-accent-400 font-bold">:</span>
+                            <div class="countdown-box bg-accent-50 dark:bg-accent-600/10 rounded-xl p-2.5">
+                                <div class="countdown-seconds text-2xl font-bold text-sand-500">--</div>
+                                <div class="text-xs text-gray-500">Secondes</div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-50 dark:bg-green-900/15 text-green-700 dark:text-green-400 text-sm font-medium">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Termine
+                        </div>
+                        {% endif %}
+
+                        {% if event.description %}
+                        <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">{{ event.description }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="premium-card flex flex-col items-center justify-center py-14 text-gray-400 text-center">
+                    <i data-lucide="inbox" class="w-10 h-10 mb-3"></i>
+                    <p class="font-medium">Aucune information disponible pour le moment</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const licenceEvents = {{ licence_events_json|safe }};
+const masterEvents = {{ master_events_json|safe }};
+
+function startCountdown(events) {
+    events.forEach(function(event) {
+        if (event.is_past) return;
+        var el = document.getElementById('countdown-' + event.id);
+        if (!el) return;
+
+        var targetDate = new Date(event.date);
+
+        function update() {
+            var now = new Date();
+            var diff = targetDate - now;
+            if (diff <= 0) {
+                el.innerHTML = '<div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-50 dark:bg-green-900/15 text-green-700 dark:text-green-400 text-sm font-medium"><i data-lucide="check-circle" class="w-4 h-4"></i> Termine</div>';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+            var days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+            var hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+            el.querySelector('.countdown-days').textContent    = pad(days);
+            el.querySelector('.countdown-hours').textContent   = pad(hours);
+            el.querySelector('.countdown-minutes').textContent = pad(minutes);
+            el.querySelector('.countdown-seconds').textContent = pad(seconds);
+            setTimeout(update, 1000);
+        }
+        update();
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    startCountdown(licenceEvents);
+    startCountdown(masterEvents);
+});
+</script>
+{% endblock %}

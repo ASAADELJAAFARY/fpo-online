@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Verification{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex items-center justify-center bg-surface-light dark:bg-gray-950 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <!-- Decorative -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-sand-400/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-md w-full animate-slide-up">
+        <div class="glass-card bg-white/80 dark:bg-gray-900/80 p-10 shadow-xl">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-600 to-green-500 flex items-center justify-center mx-auto mb-5 shadow-lg">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-primary-900 dark:text-white">
+                    Verification du compte
+                </h2>
+                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                    Un code de verification a ete envoye a <strong class="text-primary-600 dark:text-primary-400">{{ user_email }}</strong>
+                </p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="p-4 mb-4 text-sm rounded-xl flex items-center gap-3
+                        {% if message.tags == 'error' %}bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400
+                        {% elif message.tags == 'warning' %}bg-sand-50 dark:bg-sand-600/10 text-sand-600 dark:text-sand-400
+                        {% else %}bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400{% endif %}">
+                        <i data-lucide="{% if message.tags == 'error' %}alert-circle{% elif message.tags == 'warning' %}alert-triangle{% else %}check-circle{% endif %}" class="w-4 h-4 flex-shrink-0"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="space-y-5">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn-primary w-full justify-center py-3.5" id="verify-submit">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    Activer mon compte
+                </button>
+            </form>
+
+            <div class="text-center mt-6">
+                <p class="text-xs text-gray-400 flex items-center justify-center gap-1">
+                    <i data-lucide="clock" class="w-3 h-3"></i>
+                    Le code est valide pendant 10 minutes
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

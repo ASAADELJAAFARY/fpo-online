@@ -1,0 +1,72 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style type="text/tailwindcss">
+    #content {
+        @apply block w-full !important;
+    }
+    #content-main {
+        @apply w-full !important;
+    }
+    /* Nkhfiw content-related b mara ila b9a fih chi atar */
+    #content-related {
+        @apply hidden !important;
+    }
+</style>
+{% endblock %}
+{% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% if app_list %}
+            {% for app in app_list %}
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow duration-300">
+                    
+                    <div class="bg-slate-50 px-5 py-3.5 border-b-2 border-[#e89830] flex items-center justify-between">
+                        <a href="{{ app.app_url }}" class="text-[#0f2442] font-bold uppercase tracking-wide text-[14px] hover:text-[#e89830] transition-colors" title="{% blocktranslate with name=app.name %}Models in the {{ name }} application{% endblocktranslate %}">
+                            {{ app.name }}
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-col bg-white">
+                        {% for model in app.models %}
+                            <div class="px-5 py-3 border-b border-slate-100 last:border-0 flex flex-wrap gap-3 items-center justify-between hover:bg-slate-50 transition-colors">
+                                
+                                <div class="font-medium text-slate-700 flex items-center gap-2 text-[13px]">
+                                    {% if model.admin_url %}
+                                        <a href="{{ model.admin_url }}" class="hover:text-[#e89830] transition-colors">{{ model.name }}</a>
+                                    {% else %}
+                                        {{ model.name }}
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    {% if model.add_url %}
+                                        <a href="{{ model.add_url }}" class="px-3 py-1.5 rounded text-[12px] font-semibold flex items-center gap-1 transition-colors bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200">
+                                            ＋ {% translate 'Ajouter' %}
+                                        </a>
+                                    {% endif %}
+                                    {% if model.admin_url %}
+                                        <a href="{{ model.admin_url }}" class="px-3 py-1.5 rounded text-[12px] font-semibold flex items-center gap-1 transition-colors bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200">
+                                            ✎ {% translate 'Modifier' %}
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-slate-600">{% translate "Vous n'avez pas la permission de voir ou de modifier quoi que ce soit." %}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+{% endblock %}

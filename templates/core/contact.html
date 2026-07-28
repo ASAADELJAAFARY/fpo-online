@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="relative bg-gradient-to-br from-primary-800 via-primary-700 to-primary-900 py-20 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-20 -right-20 w-60 h-60 bg-sand-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 32px 32px;"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-sand-300 text-sm font-medium mb-5 backdrop-blur-sm">
+            <i data-lucide="mail" class="w-4 h-4"></i> Nous contacter
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Contactez-nous</h1>
+        <p class="text-blue-200/70 max-w-lg mx-auto">Nous sommes la pour repondre a vos questions</p>
+    </div>
+</section>
+
+<section class="py-20 bg-surface-light dark:bg-gray-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- Contact Form -->
+            <div class="premium-card p-8 reveal-left" id="contact-card">
+                <h2 class="text-xl font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-2">
+                    <i data-lucide="send" class="w-5 h-5 text-primary-500"></i> Envoyer un message
+                </h2>
+                <form id="contact-form" class="space-y-5">
+                    {% csrf_token %}
+                    <div class="relative">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nom complet</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="contact-name" name="name" placeholder="Votre nom" required class="input-premium">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Adresse email</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="email" id="contact-email" name="email" placeholder="votre@email.ma" required class="input-premium">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sujet</label>
+                        <div class="relative">
+                            <i data-lucide="tag" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="contact-subject" name="subject" placeholder="Objet de votre message" class="input-premium">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                        <textarea id="contact-message" name="message" rows="5" placeholder="Votre message..." required
+                                  class="input-premium !pl-4 resize-none" style="padding-left:16px !important;"></textarea>
+                    </div>
+                    <button type="submit" id="contact-submit" class="btn-primary w-full justify-center py-3.5">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        Envoyer le message
+                    </button>
+                    <div id="form-feedback" class="hidden text-center py-3 rounded-xl text-sm font-medium"></div>
+                </form>
+            </div>
+
+            <!-- Map + Info -->
+            <div class="space-y-6 reveal-right">
+                <!-- Contact Info Cards -->
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="premium-card flex items-center gap-4 p-5">
+                        <div class="w-12 h-12 rounded-xl bg-primary-50 dark:bg-primary-900/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-primary-900 dark:text-white">Adresse</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Faculte Polydisciplinaire, Ouarzazate, Maroc</div>
+                        </div>
+                    </div>
+                    <div class="premium-card flex items-center gap-4 p-5">
+    <div class="w-12 h-12 rounded-xl bg-sand-50 dark:bg-sand-600/10 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="mail" class="w-6 h-6 text-sand-600 dark:text-sand-400"></i>
+    </div>
+                        <div>
+                            <div>
+    <div class="font-semibold text-primary-900 dark:text-white">
+        Email
+    </div>
+
+    <a 
+        href="mailto:fpoonlineintelligent@gmail.com"
+        class="text-sm text-primary-600 dark:text-primary-400 hover:underline"
+    >
+        fpoonlineintelligent@gmail.com
+    </a>
+</div>
+                        </div>
+                    </div>
+                    <div class="premium-card flex items-center gap-4 p-5">
+                        <div class="w-12 h-12 rounded-xl bg-accent-50 dark:bg-accent-600/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="phone" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-primary-900 dark:text-white">Telephone</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">+212 5 24 88 XX XX</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="rounded-2xl overflow-hidden shadow-card border border-gray-100 dark:border-gray-800">
+                   <div class="relative rounded-2xl overflow-hidden shadow-card border border-gray-100 dark:border-gray-800">
+
+    <!-- Dark overlay -->
+    <div class="hidden dark:block absolute inset-0 bg-gray-900/35 z-10 pointer-events-none"></div>
+
+    <iframe
+        class="w-full h-[260px] dark:brightness-75 dark:contrast-125"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3424.9218456!2d-6.9407791!3d30.9443504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdbb1a8f2d53f7d9%3A0x4fe7a21857d8b6b7!2sFacult%C3%A9%20Polydisciplinaire%20de%20Ouarzazate!5e0!3m2!1sfr!2sma!4v1"
+        width="100%"
+        height="260"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize EmailJS — replace with your public key
+    emailjs.init('Iy09GDrYd0cRDsW6K');
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = document.getElementById('contact-submit');
+        var feedback = document.getElementById('form-feedback');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Envoi en cours...';
+
+        var templateParams = {
+            from_name: document.getElementById('contact-name').value,
+            from_email: document.getElementById('contact-email').value,
+            subject: document.getElementById('contact-subject').value,
+            message: document.getElementById('contact-message').value,
+        };
+
+        emailjs.send('service_axfbg4p', 'template_f2m8w4o', templateParams)
+            .then(function() {
+                feedback.className = 'block text-center py-3 rounded-xl bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-sm font-medium';
+                feedback.textContent = 'Message envoye avec succes !';
+                document.getElementById('contact-form').reset();
+            })
+            .catch(function() {
+                feedback.className = 'block text-center py-3 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-sm font-medium';
+                feedback.textContent = 'Erreur lors de l\'envoi. Veuillez reessayer.';
+            })
+            .finally(function() {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Envoyer le message';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            });
+    });
+});
+</script>
+{% endblock %}

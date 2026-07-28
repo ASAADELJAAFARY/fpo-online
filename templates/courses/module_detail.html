@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% block title %}{{ module.name }} — Documents{% endblock %}
+
+{% block content %}
+<section class="relative bg-gradient-to-br from-primary-800 via-primary-700 to-primary-900 py-16 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-16 -right-16 w-48 h-48 bg-sand-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 32px 32px;"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-blue-300/70 text-sm mb-5 flex-wrap animate-fade-in">
+            <a href="{% url 'courses:home' %}" class="hover:text-white transition-colors flex items-center gap-1">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Cours
+            </a>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            <a href="{% url 'courses:filiere_detail' module.semester.filiere.id %}" class="hover:text-white transition-colors">{{ module.semester.filiere.name }}</a>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            <a href="{% url 'courses:semester_detail' module.semester.id %}" class="hover:text-white transition-colors">{{ module.semester.name }}</a>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            <span class="text-white font-medium">{{ module.name }}</span>
+        </nav>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white animate-fade-in">{{ module.name }}</h1>
+        {% if module.description %}
+        <p class="text-blue-200/70 mt-3 max-w-2xl animate-slide-up">{{ module.description }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="py-16 bg-surface-light dark:bg-gray-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Quick summary counts -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-14 reveal">
+            <div class="premium-card p-5 text-center">
+                <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mx-auto mb-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-primary-700 dark:text-primary-300">{{ cours.count }}</div>
+                <div class="text-xs text-gray-500 mt-1">Cours</div>
+            </div>
+            <div class="premium-card p-5 text-center">
+                <div class="w-10 h-10 rounded-xl bg-sand-100 dark:bg-sand-600/15 flex items-center justify-center mx-auto mb-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-sand-600 dark:text-sand-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-sand-600 dark:text-sand-400">{{ tds.count }}</div>
+                <div class="text-xs text-gray-500 mt-1">TD</div>
+            </div>
+            <div class="premium-card p-5 text-center">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center mx-auto mb-2">
+                    <i data-lucide="flask-conical" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">{{ tps.count }}</div>
+                <div class="text-xs text-gray-500 mt-1">TP</div>
+            </div>
+            <div class="premium-card p-5 text-center">
+                <div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-600/15 flex items-center justify-center mx-auto mb-2">
+                    <i data-lucide="clipboard-check" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">{{ examens.count }}</div>
+                <div class="text-xs text-gray-500 mt-1">Examens</div>
+            </div>
+        </div>
+
+        <!-- Documents by category -->
+        {% if cours %}
+        <div class="mb-12 reveal">
+            <h2 class="flex items-center gap-2 text-lg font-bold text-primary-900 dark:text-white mb-5">
+                <i data-lucide="book-open" class="w-5 h-5 text-primary-500"></i> Cours
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for doc in cours %}
+                <a href="{{ doc.file.url }}" target="_blank" class="group premium-card flex items-center gap-4 p-5">
+                    <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="file-text" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-primary-900 dark:text-white truncate text-sm">{{ doc.title }}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">{{ doc.created_at|date:"d/m/Y" }}</p>
+                    </div>
+                    <i data-lucide="download" class="w-4 h-4 text-gray-400 group-hover:text-primary-600 transition-colors flex-shrink-0"></i>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if tds %}
+        <div class="mb-12 reveal">
+            <h2 class="flex items-center gap-2 text-lg font-bold text-primary-900 dark:text-white mb-5">
+                <i data-lucide="file-text" class="w-5 h-5 text-sand-500"></i> Travaux Diriges (TD)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for doc in tds %}
+                <a href="{{ doc.file.url }}" target="_blank" class="group premium-card flex items-center gap-4 p-5">
+                    <div class="w-10 h-10 rounded-lg bg-sand-100 dark:bg-sand-600/15 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="file-text" class="w-5 h-5 text-sand-600 dark:text-sand-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-primary-900 dark:text-white truncate text-sm">{{ doc.title }}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">{{ doc.created_at|date:"d/m/Y" }}</p>
+                    </div>
+                    <i data-lucide="download" class="w-4 h-4 text-gray-400 group-hover:text-sand-500 transition-colors flex-shrink-0"></i>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if tps %}
+        <div class="mb-12 reveal">
+            <h2 class="flex items-center gap-2 text-lg font-bold text-primary-900 dark:text-white mb-5">
+                <i data-lucide="flask-conical" class="w-5 h-5 text-blue-500"></i> Travaux Pratiques (TP)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for doc in tps %}
+                <a href="{{ doc.file.url }}" target="_blank" class="group premium-card flex items-center gap-4 p-5">
+                    <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="flask-conical" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-primary-900 dark:text-white truncate text-sm">{{ doc.title }}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">{{ doc.created_at|date:"d/m/Y" }}</p>
+                    </div>
+                    <i data-lucide="download" class="w-4 h-4 text-gray-400 group-hover:text-blue-500 transition-colors flex-shrink-0"></i>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if examens %}
+        <div class="mb-12 reveal">
+            <h2 class="flex items-center gap-2 text-lg font-bold text-primary-900 dark:text-white mb-5">
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-accent-500"></i> Examens
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for doc in examens %}
+                <a href="{{ doc.file.url }}" target="_blank" class="group premium-card flex items-center gap-4 p-5">
+                    <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-600/15 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="clipboard-check" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-primary-900 dark:text-white truncate text-sm">{{ doc.title }}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">{{ doc.created_at|date:"d/m/Y" }}</p>
+                    </div>
+                    <i data-lucide="download" class="w-4 h-4 text-gray-400 group-hover:text-accent-500 transition-colors flex-shrink-0"></i>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not cours and not tds and not tps and not examens %}
+        <div class="flex flex-col items-center justify-center py-20 text-gray-400 reveal">
+            <i data-lucide="inbox" class="w-16 h-16 mb-4"></i>
+            <p class="text-lg">Aucun document disponible pour ce module.</p>
+            <p class="text-sm mt-1">Revenez prochainement.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,330 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<!-- ====== HERO SECTION ====== -->
+<section class="relative min-h-[92vh] flex items-center overflow-hidden">
+
+    <!-- Background image -->
+    <div class="absolute inset-0">
+        <img 
+            src="{% static 'images/img7.jpeg' %}" 
+            alt=""
+            class="hero-parallax w-full h-full object-cover"
+            style="object-position: center 62%; filter: brightness(1.2) contrast(1.08) saturate(1.1);"
+            loading="eager">
+
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-900/60 via-primary-800/50 to-primary-900/65"></div>
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-sand-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-primary-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 right-1/4 w-48 h-48 bg-accent-400/5 rounded-full blur-2xl"></div>
+        <div class="absolute inset-0" style="background-image: radial-gradient(rgba(215,208,208,0.03) 1px, transparent 1px); background-size: 40px 40px;"></div>
+    </div>
+
+    <!-- Main content -->
+    <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            <!-- Left: Text content -->
+            <div class="animate-fade-in flex flex-col gap-8">
+
+                <!-- Heading -->
+                <div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight">
+                        Votre réussite,
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sand-300 to-sand-500 mt-2">
+                            notre mission
+                        </span>
+                    </h1>
+                </div>
+
+                <!-- Description -->
+                <p class="text-base sm:text-lg text-white/90 font-medium leading-relaxed max-w-xl drop-shadow-[0_3px_12px_rgba(0,0,0,0.85)]">
+                    Accédez à tous vos cours, TD, TP et examens en ligne. Une plateforme intelligente conçue pour les étudiants de la Faculté Polydisciplinaire d'Ouarzazate.
+                </p>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                    <div class="flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-white/8 border border-white/10 backdrop-blur-sm text-center gap-1">
+                        <div class="text-xl sm:text-2xl font-bold text-sand-300 count-up" data-count="3200" data-prefix="+">0</div>
+                        <div class="text-[10px] sm:text-xs text-blue-200/70 leading-tight">Étudiants</div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-white/8 border border-white/10 backdrop-blur-sm text-center gap-1">
+                        <div class="text-xl sm:text-2xl font-bold text-sand-300 count-up" data-count="64" data-prefix="+">0</div>
+                        <div class="text-[10px] sm:text-xs text-blue-200/70 leading-tight">Enseignants &amp; Chercheurs</div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-white/8 border border-white/10 backdrop-blur-sm text-center gap-1">
+                        <div class="text-xl sm:text-2xl font-bold text-sand-300 count-up" data-count="10" data-prefix="+">0</div>
+                        <div class="text-[10px] sm:text-xs text-blue-200/70 leading-tight">Filières</div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+                    <a href="{% url 'courses:home' %}" class="btn-primary" id="cta-courses">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        Accéder aux cours
+                    </a>
+                    <a href="{% url 'calendrier:calendar' %}" class="btn-secondary" id="cta-calendar">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        Calendrier examens
+                    </a>
+                </div>
+
+            </div>
+            <!-- End Left -->
+
+        </div>
+    </div>
+
+    <!-- Wave separator -->
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+            <path d="M0 60L1440 60L1440 20C1200 60 720 0 0 40L0 60Z" class="fill-white dark:fill-gray-950"/>
+        </svg>
+    </div>
+
+</section>
+
+<!-- ====== FEATURES SECTION ====== -->
+<section class="py-24 bg-white dark:bg-gray-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 text-sm font-medium mb-4">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Notre plateforme
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary-900 dark:text-white">Tout ce dont vous avez besoin</h2>
+            <p class="text-gray-500 dark:text-gray-400 mt-4 max-w-xl mx-auto">Une plateforme complete pour accompagner votre parcours universitaire.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="premium-card p-7 reveal delay-1" id="feature-cours">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/50 dark:to-primary-800/50 flex items-center justify-center mb-5">
+                    <i data-lucide="book-open" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                </div>
+                <h3 class="font-bold text-primary-900 dark:text-white mb-2">Cours en ligne</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Accedez a tous vos cours magistraux en format numerique.</p>
+            </div>
+            <div class="premium-card p-7 reveal delay-2" id="feature-td">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sand-100 to-sand-200 dark:from-sand-600/20 dark:to-sand-500/20 flex items-center justify-center mb-5">
+                    <i data-lucide="file-text" class="w-6 h-6 text-sand-600 dark:text-sand-400"></i>
+                </div>
+                <h3 class="font-bold text-primary-900 dark:text-white mb-2">TD & TP</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Travaux diriges et pratiques pour consolider vos acquis.</p>
+            </div>
+            <div class="premium-card p-7 reveal delay-3" id="feature-calendar">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-100 to-accent-200 dark:from-accent-600/20 dark:to-accent-500/20 flex items-center justify-center mb-5">
+                    <i data-lucide="calendar-days" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+                </div>
+                <h3 class="font-bold text-primary-900 dark:text-white mb-2">Calendrier dynamique</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Suivez les dates d'examens et resultats en temps reel.</p>
+            </div>
+            <div class="premium-card p-7 reveal delay-4" id="feature-exam">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/30 dark:to-blue-800/30 flex items-center justify-center mb-5">
+                    <i data-lucide="clipboard-check" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
+                </div>
+                <h3 class="font-bold text-primary-900 dark:text-white mb-2">Examens corriges</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Preparez-vous avec les anciens sujets d'examen.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== PROGRAMMES SECTION ====== -->
+<section class="py-24 bg-surface-light dark:bg-gray-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand-50 dark:bg-sand-600/10 text-sand-600 dark:text-sand-400 text-sm font-medium mb-4">
+                <i data-lucide="layers" class="w-4 h-4"></i> Programmes
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary-900 dark:text-white">Licence & Master</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            <a href="{% url 'courses:home' %}?level=licence" class="group p-8 rounded-2xl bg-gradient-to-br from-primary-700 to-primary-900 text-white shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-2 reveal-left" id="prog-licence">
+                <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center mb-5">
+                    <i data-lucide="graduation-cap" class="w-7 h-7 text-sand-300"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Licence</h3>
+                <p class="text-blue-200/80 text-sm mb-5">Semestres S1 a S6 </p>
+                <div class="inline-flex items-center gap-2 text-sand-300 font-medium text-sm group-hover:gap-3 transition-all">
+                    Explorer <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+            <a href="{% url 'courses:home' %}?level=master" class="group p-8 rounded-2xl bg-gradient-to-br from-accent-500 to-accent-700 text-white shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-2 reveal-right" id="prog-master">
+                <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center mb-5">
+                    <i data-lucide="trophy" class="w-7 h-7 text-sand-200"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Master</h3>
+                <p class="text-red-100/80 text-sm mb-5">Semestres S1 a S4 </p>
+                <div class="inline-flex items-center gap-2 text-sand-200 font-medium text-sm group-hover:gap-3 transition-all">
+                    Explorer <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ====== AI SECTION ====== -->
+
+
+<section class="py-24 bg-white dark:bg-gray-950 relative overflow-hidden">
+
+    <!-- Background Effects -->
+    <div class="absolute top-0 left-0 w-80 h-80 bg-sand-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 p-10 md:p-14 shadow-2xl border border-white/5 reveal-scale">
+
+            <!-- Decorative -->
+            <div class="absolute -top-20 -right-20 w-72 h-72 bg-sand-400/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-primary-400/10 rounded-full blur-3xl"></div>
+
+            <div class="relative flex flex-col lg:flex-row items-center gap-12">
+
+                <!-- Left -->
+                <div class="flex-1 text-center lg:text-left">
+
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand-400/10 border border-sand-400/20 text-sand-300 text-sm font-semibold mb-6">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Assistant intelligent FPO
+                    </div>
+
+                    <!-- Title -->
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-5 tracking-tight">
+                        Votre assistant universitaire <span class="text-sand-300">24/7</span>
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="text-blue-100/75 text-lg leading-relaxed mb-8 max-w-2xl">
+                        Obtenez rapidement des réponses concernant les filières, modules,
+                        examens, inscriptions et informations universitaires de la FPO.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                        <div class="flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-sand-400/15 flex items-center justify-center">
+                                <i data-lucide="zap" class="w-5 h-5 text-sand-300"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">
+                                Réponses rapides
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-green-400/15 flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-green-300"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">
+                                Informations FPO
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-blue-400/15 flex items-center justify-center">
+                                <i data-lucide="languages" class="w-5 h-5 text-blue-300"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">
+                                Français
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right -->
+                <div class="flex-shrink-0 flex flex-col items-center">
+
+                    <!-- Icon -->
+                    <div class="w-28 h-28 rounded-[30px] bg-gradient-to-br from-sand-400 to-sand-500 flex items-center justify-center shadow-2xl shadow-sand-500/20 mb-6">
+                        <i data-lucide="message-square" class="w-14 h-14 text-white"></i>
+                    </div>
+
+                    <!-- CTA -->
+                    <button onclick="document.getElementById('fpo-chat-toggle').click()"
+                            class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-white hover:bg-sand-50 text-primary-900 font-bold text-sm shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 active:scale-95">
+
+                        <i data-lucide="message-circle" class="w-5 h-5 text-sand-500"></i>
+
+                        Commencer maintenant
+
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- ====== CTA SECTION ====== -->
+<section class="py-24 bg-surface-light dark:bg-gray-900/50 relative overflow-hidden">
+
+    <!-- Background Blur -->
+    <div class="absolute top-0 right-0 w-72 h-72 bg-sand-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-60 h-60 bg-primary-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-3xl mx-auto px-4 text-center reveal relative z-10">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand-400/10 border border-sand-400/20 text-sand-500 text-sm font-semibold mb-6">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Support FPO
+        </div>
+
+        <!-- Icon -->
+        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-sand-400 to-sand-500 flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-sand-400/20">
+            <i data-lucide="headphones" class="w-10 h-10 text-white"></i>
+        </div>
+
+        <!-- Title -->
+        <h2 class="text-4xl md:text-5xl font-extrabold text-primary-900 dark:text-white mb-5 tracking-tight">
+            Besoin d’aide ?
+        </h2>
+
+        <!-- Description -->
+        <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+            Une question, un problème technique ou besoin d’informations concernant la plateforme ?
+            Notre équipe est disponible pour vous accompagner rapidement.
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+            <!-- Contact -->
+            <a href="{% url 'core:contact' %}"
+               class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-sand-400 to-sand-500 hover:from-sand-500 hover:to-sand-600 text-white font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+               id="cta-contact">
+
+                Nous contacter
+
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+
+            <!-- Chat -->
+            <button onclick="document.getElementById('fpo-chat-toggle').click()"
+                    class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-primary-800 dark:text-white font-semibold hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+
+                <i data-lucide="message-circle" class="w-5 h-5 text-sand-500"></i>
+
+                Assistant FPO
+            </button>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

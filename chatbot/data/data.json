@@ -1,0 +1,943 @@
+{
+    "_meta": {
+        "version": "1.0.0",
+        "created": "2026-05-08",
+        "source": "fpo.uiz.ac.ma / uiz.ac.ma",
+        "description": "Base de connaissances complète de la FPO et de l'Université Ibn Zohr, optimisée pour chatbot AI",
+        "language": "fr",
+        "usage": "Chatbot, RAG, FAQ automatique, recherche sémantique"
+    },
+    "universite_ibn_zohr": {
+        "id": "UIZ",
+        "nom_complet": "Université Ibn Zohr",
+        "nom_court": "UIZ",
+        "type": "Université publique marocaine",
+        "siege": "Agadir, Maroc",
+        "adresse": "CP 80000 Agadir, Maroc",
+        "telephone": "05 28 22 71 25",
+        "site_web": "https://www.uiz.ac.ma/",
+        "resume": "Grande université publique marocaine fondée en 1989, couvrant 5 régions du Sud du Maroc avec plus de 120 000 étudiants répartis sur 21 établissements dans 8 villes.",
+        "tags": [
+            "université",
+            "Agadir",
+            "Maroc",
+            "enseignement supérieur",
+            "Sud Maroc",
+            "UIZ"
+        ],
+        "histoire": {
+            "resume": "Les premières facultés (Lettres et Sciences) ont été créées en 1984 sous l'Université Cadi Ayyad de Marrakech. L'Université Ibn Zohr a été officiellement créée en 1989 en tant qu'entité autonome.",
+            "dates_cles": [
+                {
+                    "annee": 1984,
+                    "evenement": "Création de la Faculté des Lettres et Sciences Humaines et de la Faculté des Sciences, rattachées à l'Université Cadi Ayyad de Marrakech"
+                },
+                {
+                    "annee": 1989,
+                    "evenement": "Création officielle de l'Université Ibn Zohr en tant qu'université publique autonome à Agadir"
+                },
+                {
+                    "annee": 1990,
+                    "evenement": "Ouverture de l'ESTA (École Supérieure de Technologie d'Agadir)"
+                },
+                {
+                    "annee": 1999,
+                    "evenement": "Ouverture de l'ENSA et de la Faculté des Sciences Juridiques Économiques et Sociales"
+                },
+                {
+                    "annee": 2006,
+                    "evenement": "Création de la Faculté Polydisciplinaire de Ouarzazate (FPO)"
+                },
+                {
+                    "annee": 2008,
+                    "evenement": "Création du CEDoc Ibn Zohr (Centre d'Études Doctorales) le 25 mars"
+                },
+                {
+                    "annee": 2014,
+                    "evenement": "Création de l'ESTL à Laâyoune"
+                },
+                {
+                    "annee": 2016,
+                    "evenement": "Création de l'ENCG Dakhla"
+                }
+            ]
+        },
+        "origine_nom": {
+            "personnage": "Abou Marwan Abdel Malik Ben Mohammed Ben Marwan Ibn Zhor El-Iyadi",
+            "surnom": "Avenzoar",
+            "periode": "Savant Andalou médiéval",
+            "domaine": "Médecin, philosophe, anatomiste",
+            "anecdote": "Il est avec Er-Razi (Rhazès) le médecin arabe le plus proche d'Hippocrate. Il a dédié son livre Et-Taysir à son ami Ibn Rochd (Averroès)."
+        },
+        "chiffres_cles": {
+            "nombre_etudiants": "plus de 120 000",
+            "nombre_etablissements": 21,
+            "nombre_villes": 8,
+            "nombre_regions": 5,
+            "classement": "82e dans le classement régional 2016 des universités arabes (U.S. News)"
+        },
+        "missions": [
+            "Développement de la recherche scientifique",
+            "Diffusion du savoir, de la connaissance et de la culture",
+            "Préparation des jeunes à l'insertion dans la vie active",
+            "Développement des savoir-faire",
+            "Contribution à la croissance régionale et nationale"
+        ],
+        "cadre_legal": "Loi n° 01-00 portant organisation de l'enseignement supérieur",
+        "statut": "Établissement public à caractère scientifique, culturel et professionnel, doté de la personnalité morale et de l'autonomie administrative et financière",
+        "president": "Pr. Abdelaziz BENDOU",
+        "villes_universitaires": [
+            "Agadir",
+            "Ait Melloul",
+            "Ouarzazate",
+            "Taroudant",
+            "Laâyoune",
+            "Guelmim",
+            "Smara",
+            "Dakhla"
+        ],
+        "regions_couvertes": [
+            "Souss Massa",
+            "Draâ Tafilalet (Ouarzazate, Zagora, Tinghir)",
+            "Guelmim Oued Noun",
+            "Laâyoune Sakia Al Hamra",
+            "Dakhla Oued Eddahab"
+        ],
+        "etablissements": [
+            {
+                "sigle": "ENCGA",
+                "nom": "École Nationale de Commerce et de Gestion d'Agadir"
+            },
+            {
+                "sigle": "ENCGD",
+                "nom": "École Nationale de Commerce et de Gestion de Dakhla"
+            },
+            {
+                "sigle": "ENSA",
+                "nom": "École Nationale des Sciences Appliquées d'Agadir"
+            },
+            {
+                "sigle": "ENSIASDT",
+                "nom": "École Nationale Supérieure de l'Intelligence Artificielle et Sciences des Données de Taroudant"
+            },
+            {
+                "sigle": "ESTA",
+                "nom": "École Supérieure de Technologie d'Agadir"
+            },
+            {
+                "sigle": "ESTG",
+                "nom": "École Supérieure de Technologie de Guelmim"
+            },
+            {
+                "sigle": "ESTL",
+                "nom": "École Supérieure de Technologie de Laâyoune"
+            },
+            {
+                "sigle": "FSJESA",
+                "nom": "Faculté des Sciences Juridiques, Économiques et Sociales d'Agadir"
+            },
+            {
+                "sigle": "FSJESAM",
+                "nom": "Faculté des Sciences Juridiques, Économiques et Sociales d'Ait Melloul"
+            },
+            {
+                "sigle": "FLSH",
+                "nom": "Faculté des Lettres et des Sciences Humaines d'Agadir"
+            },
+            {
+                "sigle": "FSA",
+                "nom": "Faculté des Sciences d'Agadir"
+            },
+            {
+                "sigle": "FPO",
+                "nom": "Faculté Polydisciplinaire de Ouarzazate"
+            },
+            {
+                "sigle": "FPT",
+                "nom": "Faculté Polydisciplinaire de Taroudant"
+            },
+            {
+                "sigle": "FCAM",
+                "nom": "Faculté de Chariaa d'Ait Melloul"
+            },
+            {
+                "sigle": "FOCS",
+                "nom": "Faculté Ouloum Charia de Smara"
+            },
+            {
+                "sigle": "FMPA",
+                "nom": "Faculté de Médecine et de Pharmacie d'Agadir"
+            },
+            {
+                "sigle": "FMPL",
+                "nom": "Faculté de Médecine et de Pharmacie de Laâyoune"
+            },
+            {
+                "sigle": "FMPG",
+                "nom": "Faculté de Médecine et de Pharmacie de Guelmim"
+            }
+        ],
+        "types_diplomes": [
+            "DUT (Diplôme Universitaire de Technologie)",
+            "Licence Fondamentale (LF)",
+            "Licence Professionnelle (LP)",
+            "Licence d'Excellence",
+            "Master",
+            "Master Spécialisé",
+            "Doctorat (PhD)"
+        ],
+        "architecture_lmd": "Les formations sont structurées selon le système LMD : Licence – Master – Doctorat"
+    },
+    "fpo": {
+        "id": "FPO",
+        "nom_complet": "Faculté Polydisciplinaire de Ouarzazate",
+        "nom_court": "FPO",
+        "sigle": "FPO",
+        "universite_parente": "Université Ibn Zohr – Agadir",
+        "type": "Établissement public d'enseignement supérieur",
+        "ville": "Ouarzazate",
+        "pays": "Maroc",
+        "adresse": "Hay El Mohammadi, B.P. 638, 45000 Ouarzazate, Maroc",
+        "telephone": "(+212) 5 24 88 57 98",
+        "email": "infofpo@uiz.ac.ma",
+        "site_web": "https://fpo.uiz.ac.ma/",
+        "tags": [
+            "FPO",
+            "Ouarzazate",
+            "faculté",
+            "licence",
+            "master",
+            "cinéma",
+            "tourisme",
+            "informatique",
+            "énergie"
+        ],
+        "resume": "La FPO est un établissement jeune, dynamique et pluridisciplinaire fondé en 2006. Elle forme des étudiants dans les domaines des Arts, Langues, Sciences Humaines, Économie, Gestion, Mathématiques, Informatique, Physique et Chimie, avec un fort ancrage professionnel et régional.",
+        "histoire": {
+            "annee_creation": 2006,
+            "decret_creation": "Décret n° 2.75.662 du 11 octobre 1975 portant création des nouveaux établissements universitaires et cités universitaires",
+            "description": "Créée en 2006, la FPO est l'une des plus jeunes composantes de l'Université Ibn Zohr. Dès son entrée en exercice en septembre 2006, elle s'est fixée pour mission de développer un enseignement adapté aux attentes et besoins de son environnement socio-économique régional. Elle a été pionnière au niveau national avec les deux premières licences professionnelles préparant aux métiers du cinéma.",
+            "tags": [
+                "historique",
+                "fondation",
+                "cinéma",
+                "2006"
+            ]
+        },
+        "administration": {
+            "doyen": {
+                "nom": "Pr. Nabil SAFFAJ",
+                "titre": "Doyen de la Faculté Polydisciplinaire de Ouarzazate",
+                "message": "La FPO est à la fois le lieu d'enrichissement culturel, d'un épanouissement personnel et d'une préparation directe et concrète aux carrières. Depuis sa fondation en 2006, notre institution s'est engagée à élever l'enseignement supérieur vers de nouveaux sommets."
+            },
+            "personnel": {
+                "enseignants_chercheurs": 64,
+                "cadres_administratifs_techniques": 25
+            },
+            "organes": [
+                "Conseil de la Faculté",
+                "Décanat",
+                "Départements disciplinaires",
+                "Services administratifs et pédagogiques"
+            ]
+        },
+        "infrastructure": {
+            "superficie_totale": "31 hectares 99 ares 75 acres",
+            "superficie_couverte": "5 hectares",
+            "batiments": [
+                {
+                    "type": "Bloc Administratif",
+                    "quantite": 1
+                },
+                {
+                    "type": "Amphithéâtres",
+                    "quantite": 3
+                },
+                {
+                    "type": "Salles de cours et de TP",
+                    "quantite": 40
+                },
+                {
+                    "type": "Bibliothèque",
+                    "quantite": 1,
+                    "statut": "en cours de finalisation et d'équipement"
+                },
+                {
+                    "type": "Studio de cinéma/TV",
+                    "quantite": 1,
+                    "details": "Plateau de télévision, régie, cabine de prise de son, plateforme de post-production (en cours d'équipement)"
+                }
+            ],
+            "tags": [
+                "infrastructure",
+                "campus",
+                "salles",
+                "amphithéâtres",
+                "bibliothèque",
+                "studio"
+            ]
+        },
+        "objectifs_formation": [
+            "Ouverture sur le milieu socio-économique régional et national",
+            "Promotion de la recherche scientifique en lien avec les ressources régionales (région Drâa)",
+            "Accueil, suivi pédagogique et orientation des étudiants",
+            "Insertion professionnelle des diplômés",
+            "Répondre aux exigences de la réforme de l'enseignement supérieur (PACTE ESRI 2030)"
+        ],
+        "departements": [
+            {
+                "id": "DEPT_ALSH",
+                "nom": "Arts, Langues et Sciences Humaines",
+                "filieres_licence": [
+                    "Film Art, and Visual Aesthetics (FAVA)",
+                    "Film Induced Tourism",
+                    "Gestion de la Production Cinématographique et Audiovisuelle (GPCA)",
+                    "Langues Etrangères Appliquées et Communication (LEAC)"
+                ],
+                "filieres_master": [
+                    "Master d'excellence Film Art, and Visual Aesthetics (FAVA)"
+                ],
+                "filieres_licence_excellence": [
+                    "Film Induced Tourism",
+                    "Film Art, and Visual Aesthetics"
+                ],
+                "tags": [
+                    "cinéma",
+                    "tourisme",
+                    "langues",
+                    "communication",
+                    "arts",
+                    "audiovisuel"
+                ]
+            },
+            {
+                "id": "DEPT_PC",
+                "nom": "Physique - Chimie",
+                "filieres_licence": [
+                    "Chimie Appliquée Et Valorisation Des Substances Naturelles (CAVSN)",
+                    "Génie Energétique Et Energies Renouvelables (GEER)"
+                ],
+                "filieres_master": [
+                    "Electronique, Matériaux et Energies (EME)",
+                    "Ressources Minières : Exploration & Exploitation (RMEE)"
+                ],
+                "tags": [
+                    "chimie",
+                    "physique",
+                    "énergie",
+                    "renouvelable",
+                    "mines",
+                    "matériaux"
+                ]
+            },
+            {
+                "id": "DEPT_MG",
+                "nom": "Mathématiques et Gestion",
+                "filieres_licence": [
+                    "Ingénierie Mathématique (IM)",
+                    "Comptabilité - Finance - Fiscalité (CFF)",
+                    "Econométrie"
+                ],
+                "filieres_master": [
+                    "Ingénierie Mathématique et Science des Données (IMSD)",
+                    "Responsabilité Sociale des Entreprises et Économie Solidaire (RSEES)"
+                ],
+                "tags": [
+                    "mathématiques",
+                    "gestion",
+                    "finance",
+                    "économie",
+                    "data science",
+                    "IA"
+                ]
+            },
+            {
+                "id": "DEPT_INFO",
+                "nom": "Département Informatique",
+                "filieres_licence": [
+                    "Intelligence Artificielle et Ingénierie Logiciels (IAIL)",
+                    "Sécurité et Réseaux Informatiques (SRI)"
+                ],
+                "filieres_master": [
+                    "Intelligence Artificielle et Applications (IAA)"
+                ],
+                "tags": [
+                    "informatique",
+                    "IA",
+                    "intelligence artificielle",
+                    "sécurité",
+                    "réseaux",
+                    "machine learning"
+                ]
+            }
+        ],
+        "filieres": [
+            {
+                "id": "FIL_FIT",
+                "nom": "Film Induced Tourism",
+                "niveau": "Licence d'Excellence",
+                "departement": "Arts, Langues et Sciences Humaines",
+                "duree": "3 ans (6 semestres)",
+                "langue": "Français / Arabe / Anglais",
+                "resume": "Formation combinant tourisme, cinéma documentaire, outils numériques et IA pour promouvoir les destinations touristiques via le cinéma et les médias numériques.",
+                "debouches": [
+                    "Promotion touristique",
+                    "Production audiovisuelle",
+                    "Marketing digital",
+                    "Communication du patrimoine culturel"
+                ],
+                "tags": [
+                    "tourisme",
+                    "cinéma",
+                    "documentaire",
+                    "IA",
+                    "numérique",
+                    "marketing"
+                ]
+            },
+            {
+                "id": "FIL_FAVA",
+                "nom": "Film Art, and Visual Aesthetics (FAVA)",
+                "niveau": "Licence d'Excellence + Master d'Excellence",
+                "departement": "Arts, Langues et Sciences Humaines",
+                "langue": "Anglais (entièrement)",
+                "resume": "Formation technique et artistique en cinéma et arts visuels, dispensée entièrement en anglais. Prépare à des carrières dans la production nationale et internationale.",
+                "debouches": [
+                    "Réalisateur",
+                    "Acteur",
+                    "1er/2e Assistant réalisateur",
+                    "Scénariste",
+                    "Directeur de la photographie",
+                    "Monteur",
+                    "Ingénieur son",
+                    "Directeur de production"
+                ],
+                "conditions_acces": "Admission sur dossier, sélection rigoureuse",
+                "tags": [
+                    "cinéma",
+                    "anglais",
+                    "arts visuels",
+                    "production",
+                    "réalisation",
+                    "Ouarzazate"
+                ]
+            },
+            {
+                "id": "FIL_GPCA",
+                "nom": "Gestion de la Production Cinématographique et Audiovisuelle (GPCA)",
+                "niveau": "Licence",
+                "departement": "Arts, Langues et Sciences Humaines",
+                "duree": "3 ans",
+                "resume": "Formation aux métiers de la production cinématographique et audiovisuelle (réalisation, montage, son, image, gestion de production).",
+                "tags": [
+                    "cinéma",
+                    "audiovisuel",
+                    "production",
+                    "montage",
+                    "son",
+                    "image"
+                ]
+            },
+            {
+                "id": "FIL_LEAC",
+                "nom": "Langues Etrangères Appliquées et Communication (LEAC)",
+                "niveau": "Licence",
+                "departement": "Arts, Langues et Sciences Humaines",
+                "duree": "3 ans",
+                "langues_enseignees": [
+                    "Français",
+                    "Anglais",
+                    "Espagnol",
+                    "Arabe"
+                ],
+                "resume": "Formation linguistique professionnelle visant l'excellence en Français, Anglais et Espagnol dans les contextes professionnel et communicationnel.",
+                "debouches": [
+                    "Traducteur",
+                    "Chargé de communication",
+                    "Commercial export",
+                    "Assistant de direction"
+                ],
+                "tags": [
+                    "langues",
+                    "communication",
+                    "anglais",
+                    "français",
+                    "espagnol",
+                    "traduction"
+                ]
+            },
+            {
+                "id": "FIL_CAVSN",
+                "nom": "Chimie Appliquée Et Valorisation Des Substances Naturelles (CAVSN)",
+                "niveau": "Licence",
+                "departement": "Physique - Chimie",
+                "acces_s1": "Baccalauréats Sciences et Techniques (SM, SP, SVT, STE, STM)",
+                "resume": "Formation de spécialistes en valorisation des ressources naturelles : extraction, analyse, contrôle qualité, cosmétique, agroalimentaire.",
+                "tags": [
+                    "chimie",
+                    "substances naturelles",
+                    "safran",
+                    "rose",
+                    "plantes médicinales",
+                    "terroir"
+                ]
+            },
+            {
+                "id": "FIL_GEER",
+                "nom": "Génie Energétique Et Energies Renouvelables (GEER)",
+                "niveau": "Licence",
+                "departement": "Physique - Chimie",
+                "acces_s1": "Baccalauréats Sciences et Techniques (SM, SP, SVT, STE, STM)",
+                "resume": "Formation polyvalente pour les opérateurs du secteur des énergies renouvelables. Solaire, éolien, électrotechnique, automatique.",
+                "tags": [
+                    "énergie renouvelable",
+                    "solaire",
+                    "éolien",
+                    "photovoltaïque",
+                    "électrotechnique"
+                ]
+            },
+            {
+                "id": "FIL_EME",
+                "nom": "Electronique, Matériaux et Energies (EME)",
+                "niveau": "Master",
+                "departement": "Physique - Chimie",
+                "conditions_acces": "Licence en Sciences de la Matière Physique (SMP) ou Licence en technologies et énergies renouvelables",
+                "resume": "Formation avancée en matériaux, conversion énergétique, énergies nouvelles et renouvelables, stockage d'énergie.",
+                "tags": [
+                    "master",
+                    "matériaux",
+                    "énergie",
+                    "photovoltaïque",
+                    "stockage",
+                    "conversion"
+                ]
+            },
+            {
+                "id": "FIL_RMEE",
+                "nom": "Ressources Minières : Exploration & Exploitation (RMEE)",
+                "niveau": "Master",
+                "departement": "Physique - Chimie",
+                "conditions_acces": "Licence en Sciences de la Terre et de l'Univers (STU) ou équivalent",
+                "partenariats_formation": [
+                    "FP Taroudant",
+                    "FS Agadir",
+                    "FS Meknès",
+                    "FST Errachidia"
+                ],
+                "resume": "Formation complète couvrant l'exploration, l'exploitation et la valorisation des minerais. Inclut des travaux pratiques sur terrain.",
+                "tags": [
+                    "mines",
+                    "géologie",
+                    "minéraux",
+                    "exploration",
+                    "exploitation",
+                    "terrain"
+                ]
+            },
+            {
+                "id": "FIL_IM",
+                "nom": "Ingénierie Mathématique (IM)",
+                "niveau": "Licence",
+                "departement": "Mathématiques et Gestion",
+                "acces_s1": "Baccalauréats Sciences Mathématiques A & B, Sciences Physiques",
+                "resume": "Formation en analyse mathématique, mathématiques appliquées, deep learning et recherche opérationnelle.",
+                "tags": [
+                    "mathématiques",
+                    "analyse",
+                    "deep learning",
+                    "modélisation",
+                    "optimisation"
+                ]
+            },
+            {
+                "id": "FIL_CFF",
+                "nom": "Comptabilité - Finance - Fiscalité (CFF)",
+                "niveau": "Licence",
+                "departement": "Mathématiques et Gestion",
+                "acces_s1": "Baccalauréats Sciences Économiques, Sciences de Gestion Comptable, Baccalauréats Scientifiques",
+                "resume": "Formation en comptabilité, audit, fiscalité, finance d'entreprise, contrôle de gestion et normes IFRS.",
+                "debouches": [
+                    "Comptable",
+                    "Auditeur",
+                    "Contrôleur de gestion",
+                    "Analyste financier",
+                    "Conseiller fiscal"
+                ],
+                "tags": [
+                    "comptabilité",
+                    "finance",
+                    "fiscalité",
+                    "audit",
+                    "gestion",
+                    "IFRS"
+                ]
+            },
+            {
+                "id": "FIL_ECONOMETRIE",
+                "nom": "Econométrie",
+                "niveau": "Licence",
+                "departement": "Mathématiques et Gestion",
+                "resume": "Maîtrise des méthodes statistiques et économétriques, logiciels spécialisés, modélisations statistiques et initiation à l'IA.",
+                "tags": [
+                    "économétrie",
+                    "statistiques",
+                    "modélisation",
+                    "Python",
+                    "analyse de données"
+                ]
+            },
+            {
+                "id": "FIL_IMSD",
+                "nom": "Ingénierie Mathématique et Science des Données (IMSD)",
+                "niveau": "Master",
+                "departement": "Mathématiques et Gestion",
+                "conditions_acces": "Licence SMA, SMI, Science des données ou équivalent",
+                "resume": "Formation de haut niveau en IA, machine learning, deep learning, big data, traitement d'image et mathématiques avancées.",
+                "tags": [
+                    "data science",
+                    "IA",
+                    "deep learning",
+                    "big data",
+                    "machine learning",
+                    "master"
+                ]
+            },
+            {
+                "id": "FIL_RSEES",
+                "nom": "Responsabilité Sociale des Entreprises et Économie Solidaire (RSEES)",
+                "niveau": "Master",
+                "departement": "Mathématiques et Gestion",
+                "conditions_acces": "Bac + 3 minimum en sciences économiques ou gestion",
+                "resume": "Formation pour concevoir des stratégies d'entreprise responsables et développer une expertise en RSE, ESS et impact social.",
+                "tags": [
+                    "RSE",
+                    "économie solidaire",
+                    "développement durable",
+                    "microfinance",
+                    "impact social"
+                ]
+            },
+            {
+                "id": "FIL_IAIL",
+                "nom": "Intelligence Artificielle et Ingénierie Logiciels (IAIL)",
+                "niveau": "Licence",
+                "departement": "Département Informatique",
+                "acces_s1": "Baccalauréats Sciences et Techniques (SM, SP, SVT, STE, STM)",
+                "resume": "Formation aux compétences nécessaires en IA et développement d'applications web, mobile et embarquées intelligentes.",
+                "tags": [
+                    "IA",
+                    "développement web",
+                    "mobile",
+                    "machine learning",
+                    "Python",
+                    "Java"
+                ]
+            },
+            {
+                "id": "FIL_SRI",
+                "nom": "Sécurité et Réseaux Informatiques (SRI)",
+                "niveau": "Licence",
+                "departement": "Département Informatique",
+                "acces_s1": "Baccalauréats Sciences Mathématiques, Sciences Physiques, Sciences et Technologies",
+                "resume": "Formation de professionnels capables d'assurer la sécurité des systèmes d'information : hacking éthique, cryptographie, cloud, blockchain.",
+                "tags": [
+                    "cybersécurité",
+                    "réseaux",
+                    "hacking éthique",
+                    "cryptographie",
+                    "cloud",
+                    "blockchain"
+                ]
+            },
+            {
+                "id": "FIL_IAA",
+                "nom": "Intelligence Artificielle et Applications (IAA)",
+                "niveau": "Master",
+                "departement": "Département Informatique",
+                "conditions_acces": "Licence en informatique ou diplôme équivalent",
+                "domaines_application": [
+                    "Systèmes de Santé Intelligents",
+                    "Véhicules Autonomes et Mobilité Intelligente",
+                    "Analyse de Données Financières",
+                    "Assistance Virtuelle et Chatbots",
+                    "Systèmes de Recommandation Personnalisés",
+                    "Gestion Intelligente de l'Énergie",
+                    "Sécurité Cybernétique"
+                ],
+                "resume": "Master en IA appliquée : machine learning, deep learning, NLP, IoT, big data, IA générative.",
+                "tags": [
+                    "master",
+                    "IA",
+                    "deep learning",
+                    "NLP",
+                    "IoT",
+                    "big data",
+                    "chatbot",
+                    "vision"
+                ]
+            }
+        ],
+        "recherche_scientifique": {
+            "resume": "La recherche à la FPO est structurée autour des ressources et des enjeux propres à la région Drâa-Tafilalet. Plusieurs équipes accréditées collaborent avec des partenaires nationaux et internationaux.",
+            "themes_federateurs": [
+                "Cinéma et Arts Visuels",
+                "Langues et Littérature",
+                "Mathématiques Appliquées",
+                "Sciences de l'Ingénieur",
+                "Environnement et Énergies Renouvelables",
+                "Informatique et Intelligence Artificielle",
+                "Mines et Géologie",
+                "Produits du Terroir (safran, rose, datte, plantes médicinales)",
+                "Gestion et qualité de l'eau"
+            ],
+            "structures_recherche": "Cinq structures de recherche actives, en cours de renforcement",
+            "cedoc": {
+                "nom": "Centre d'Études Doctorales Ibn Zohr (CEDoc)",
+                "creation": "25 mars 2008",
+                "description": "Centre adossé aux structures de recherche reconnues par l'université, s'inscrit dans la politique scientifique nationale"
+            },
+            "partenariats_recherche": {
+                "nationaux": [
+                    "FP Taroudant",
+                    "FS Agadir",
+                    "FS Meknès",
+                    "FST Errachidia"
+                ],
+                "internationaux": "Plusieurs collaborations signées avec des partenaires universitaires internationaux"
+            },
+            "cadre_strategique": "PACTE ESRI 2030",
+            "tags": [
+                "recherche",
+                "laboratoire",
+                "doctorat",
+                "terroir",
+                "énergie",
+                "environnement",
+                "mines"
+            ]
+        },
+        "services_etudiants": {
+            "resume": "La FPO met à disposition des étudiants plusieurs services numériques et physiques pour faciliter leur parcours académique.",
+            "plateformes_numeriques": [
+                {
+                    "nom": "E-Talib",
+                    "url": "https://fpo.uiz.ac.ma/e-talib",
+                    "description": "Plateforme de services électroniques étudiants de la FPO : gestion des inscriptions, relevés de notes, services administratifs en ligne"
+                },
+                {
+                    "nom": "Moodle (e-cours FPO)",
+                    "url": "http://ecours-fpo.uiz.ac.ma/",
+                    "description": "Plateforme d'enseignement à distance permettant aux étudiants de suivre des cours en ligne, accéder aux notes, diapositives, exercices et vidéos"
+                },
+                {
+                    "nom": "Coursera",
+                    "description": "Accès à des cours en ligne via Coursera, en partenariat avec la FPO et l'Université Ibn Zohr"
+                }
+            ],
+            "services_physiques": [
+                "Bibliothèque (en cours d'équipement)",
+                "Studio de cinéma et TV",
+                "Salles de TP",
+                "Service de scolarité",
+                "Conseiller pédagogique et orientation"
+            ],
+            "inscription": {
+                "procedure": "Inscription en ligne sur le site officiel",
+                "url": "https://fpo.uiz.ac.ma/",
+                "conditions_generales": "Être titulaire du baccalauréat ou d'un diplôme reconnu équivalent selon la filière choisie",
+                "tags": [
+                    "inscription",
+                    "baccalauréat",
+                    "scolarité",
+                    "dossier"
+                ]
+            },
+            "tags": [
+                "e-talib",
+                "moodle",
+                "inscription",
+                "scolarité",
+                "services",
+                "numérique"
+            ]
+        },
+        "vie_universitaire": {
+            "resume": "La FPO favorise l'épanouissement personnel et l'enrichissement culturel de ses étudiants via des activités parascolaires, des clubs et des événements.",
+            "clubs_activites": [
+                "Club cinéma et production audiovisuelle",
+                "Activités artistiques et culturelles",
+                "Club scientifique et technologique",
+                "Activités sportives",
+                "Club entrepreneuriat et innovation"
+            ],
+            "evenements": [
+                "Journées d'information et d'orientation pour les nouveaux bacheliers",
+                "Conférences et colloques scientifiques",
+                "Forum entreprises et insertion professionnelle",
+                "Projections et festivals cinématographiques"
+            ],
+            "valeurs": [
+                "Enrichissement culturel",
+                "Épanouissement personnel",
+                "Préparation aux métiers",
+                "Proximité et accessibilité",
+                "Innovation et excellence"
+            ],
+            "tags": [
+                "vie étudiante",
+                "clubs",
+                "activités",
+                "événements",
+                "culture",
+                "sport"
+            ]
+        },
+        "contacts": {
+            "adresse_postale": "Hay El Mohammadi, B.P. 638, 45000 Ouarzazate, Maroc",
+            "telephone": "(+212) 5 24 88 57 98",
+            "email": "infofpo@uiz.ac.ma",
+            "site_web": "https://fpo.uiz.ac.ma/",
+            "localisation": "Avenue Moulay Ettahar Ben Abdulkarim Ouarzazate, 45000 Ouarzazate, Maroc",
+            "tags": [
+                "contact",
+                "téléphone",
+                "email",
+                "adresse",
+                "localisation"
+            ]
+        },
+        "faq": [
+            {
+                "id": "faq_001",
+                "question": "Quand a été créée la FPO ?",
+                "reponse": "La Faculté Polydisciplinaire de Ouarzazate (FPO) a été créée en 2006. Elle fait partie de l'Université Ibn Zohr d'Agadir.",
+                "tags": [
+                    "création",
+                    "historique",
+                    "2006"
+                ]
+            },
+            {
+                "id": "faq_002",
+                "question": "Quelles filières sont disponibles à la FPO ?",
+                "reponse": "La FPO propose des licences fondamentales et professionnelles, des licences d'excellence et des masters dans quatre départements : Arts/Langues/Sciences Humaines, Physique-Chimie, Mathématiques-Gestion, et Informatique. Exemples : GPCA, LEAC, FAVA, IAIL, SRI, IAA (master), IMSD (master), EME (master), etc.",
+                "tags": [
+                    "filières",
+                    "licence",
+                    "master",
+                    "formation"
+                ]
+            },
+            {
+                "id": "faq_003",
+                "question": "Comment s'inscrire à la FPO ?",
+                "reponse": "L'inscription se fait en ligne sur le site officiel fpo.uiz.ac.ma. Il faut être titulaire du baccalauréat ou d'un diplôme équivalent selon la filière choisie. Certaines filières nécessitent une étude de dossier et/ou un examen écrit.",
+                "tags": [
+                    "inscription",
+                    "baccalauréat",
+                    "candidature",
+                    "dossier"
+                ]
+            },
+            {
+                "id": "faq_004",
+                "question": "Quel est le contact de la FPO ?",
+                "reponse": "Téléphone : (+212) 5 24 88 57 98 | Email : infofpo@uiz.ac.ma | Adresse : Hay El Mohammadi, B.P. 638, 45000 Ouarzazate, Maroc | Site : https://fpo.uiz.ac.ma/",
+                "tags": [
+                    "contact",
+                    "email",
+                    "téléphone",
+                    "adresse"
+                ]
+            },
+            {
+                "id": "faq_005",
+                "question": "La FPO dispose-t-elle d'une plateforme en ligne ?",
+                "reponse": "Oui. La FPO dispose de deux plateformes : E-Talib (services administratifs étudiants) et Moodle (enseignement à distance avec cours, exercices, vidéos). Accès via fpo.uiz.ac.ma",
+                "tags": [
+                    "e-talib",
+                    "moodle",
+                    "en ligne",
+                    "cours",
+                    "plateforme"
+                ]
+            },
+            {
+                "id": "faq_006",
+                "question": "Quels sont les débouchés après la FPO ?",
+                "reponse": "Les diplômés peuvent s'insérer dans des secteurs variés : cinéma et audiovisuel, tourisme, informatique, intelligence artificielle, énergies renouvelables, mines, finance, comptabilité, communication. Ils peuvent aussi poursuivre vers un Master ou un cycle ingénieur.",
+                "tags": [
+                    "débouchés",
+                    "emploi",
+                    "insertion professionnelle",
+                    "master",
+                    "ingénieur"
+                ]
+            },
+            {
+                "id": "faq_007",
+                "question": "Combien d'enseignants travaillent à la FPO ?",
+                "reponse": "La FPO compte 64 enseignants-chercheurs et 25 cadres administratifs et techniques.",
+                "tags": [
+                    "personnel",
+                    "enseignants",
+                    "administration"
+                ]
+            },
+            {
+                "id": "faq_008",
+                "question": "Quelle est la superficie du campus de la FPO ?",
+                "reponse": "Le campus couvre une superficie totale de 31 hectares 99 ares 75 acres, dont 5 hectares couverts.",
+                "tags": [
+                    "campus",
+                    "superficie",
+                    "infrastructure"
+                ]
+            },
+            {
+                "id": "faq_009",
+                "question": "La FPO est-elle rattachée à quelle université ?",
+                "reponse": "La FPO est une composante de l'Université Ibn Zohr d'Agadir (UIZ), la plus grande université du Maroc avec plus de 120 000 étudiants.",
+                "tags": [
+                    "UIZ",
+                    "Ibn Zohr",
+                    "rattachement"
+                ]
+            },
+            {
+                "id": "faq_010",
+                "question": "Quels sont les domaines de recherche à la FPO ?",
+                "reponse": "Les recherches portent sur le cinéma, les langues, les mathématiques appliquées, les sciences de l'ingénieur, l'environnement, l'informatique, les mines, les énergies renouvelables, les produits du terroir régional (safran, rose, datte) et la gestion de l'eau.",
+                "tags": [
+                    "recherche",
+                    "terroir",
+                    "énergie",
+                    "mines",
+                    "IA",
+                    "cinéma"
+                ]
+            }
+        ],
+        "annonces_importantes": [
+            {
+                "type": "Inscription",
+                "message": "Les inscriptions se font en ligne sur le site officiel fpo.uiz.ac.ma. Consulter le site pour les dates de la prochaine rentrée.",
+                "tags": [
+                    "inscription",
+                    "rentrée",
+                    "annonce"
+                ]
+            },
+            {
+                "type": "Plateforme",
+                "message": "La plateforme E-Talib est disponible pour tous les services administratifs étudiants.",
+                "tags": [
+                    "e-talib",
+                    "services",
+                    "numérique"
+                ]
+            }
+        ]
+    }
+}

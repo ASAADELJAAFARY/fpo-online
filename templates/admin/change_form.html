@@ -1,0 +1,148 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls static %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    /* Professional Modal Styling */
+    .fpo-modal-overlay {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6); display: none; z-index: 9999;
+        align-items: center; justify-content: center; backdrop-filter: blur(4px);
+    }
+    .fpo-modal {
+        background: white; padding: 30px; border-radius: 12px; width: 400px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); text-align: center;
+    }
+    .fpo-modal h2 { margin-top: 0; color: #1f2937; }
+    .fpo-input {
+        width: 100%; padding: 12px; margin: 20px 0; border: 1px solid #d1d5db;
+        border-radius: 6px; font-size: 18px; text-align: center; letter-spacing: 4px;
+    }
+    .fpo-btn {
+        padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer;
+        font-weight: 600; transition: all 0.2s;
+    }
+    .fpo-btn-primary { background: #4f46e5; color: white; }
+    .fpo-btn-primary:hover { background: #4338ca; }
+    .fpo-btn-secondary { background: #f3f4f6; color: #374151; margin-right: 10px; }
+    .fpo-message { margin-top: 15px; font-size: 14px; }
+</style>
+{% endblock %}
+
+{% block content %}
+{{ block.super }}
+
+<!-- Verification Modal -->
+<div id="verificationModal" class="fpo-modal-overlay">
+    <div class="fpo-modal">
+        <h2>Vérification de sécurité</h2>
+        <p>Un code de vérification est requis pour valider cette action.</p>
+        <button id="sendCodeBtn" class="fpo-btn fpo-btn-secondary">Envoyer le code par Email</button>
+        <input type="text" id="actionCodeInput" class="fpo-input" placeholder="000000" maxlength="6">
+        <div>
+            <button id="cancelActionBtn" class="fpo-btn fpo-btn-secondary">Annuler</button>
+            <button id="confirmActionBtn" class="fpo-btn fpo-btn-primary">Confirmer l'action</button>
+        </div>
+        <div id="modalMessage" class="fpo-message"></div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('{{ opts.model_name }}_form');
+        const modal = document.getElementById('verificationModal');
+        const sendBtn = document.getElementById('sendCodeBtn');
+        const confirmBtn = document.getElementById('confirmActionBtn');
+        const cancelBtn = document.getElementById('cancelActionBtn');
+        const input = document.getElementById('actionCodeInput');
+        const messageDiv = document.getElementById('modalMessage');
+        
+        let originalSubmitButton = null;
+
+        // Intercept form submission
+        form.addEventListener('submit', function(e) {
+            // If already verified in this session (handled by backend session check, but we need to trigger the modal first)
+            // Actually we always trigger the modal on POST unless we have a specific flag
+            if (!window.fpo_verified) {
+                e.preventDefault();
+                originalSubmitButton = e.submitter;
+                modal.style.display = 'flex';
+            }
+        });
+
+        cancelBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        sendBtn.addEventListener('click', function() {
+            sendBtn.disabled = true;
+            sendBtn.innerText = 'Envoi en cours...';
+            
+            fetch('{% url "send_action_code" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    messageDiv.style.color = 'green';
+                    messageDiv.innerText = data.message;
+                    sendBtn.innerText = 'Renvoyer le code';
+                } else {
+                    messageDiv.style.color = 'red';
+                    messageDiv.innerText = 'Erreur lors de l\'envoi.';
+                }
+                sendBtn.disabled = false;
+            });
+        });
+
+        confirmBtn.addEventListener('click', function() {
+            const code = input.value;
+            if (code.length !== 6) {
+                messageDiv.style.color = 'red';
+                messageDiv.innerText = 'Le code doit contenir 6 chiffres.';
+                return;
+            }
+
+            confirmBtn.disabled = true;
+            confirmBtn.innerText = 'Vérification...';
+
+            fetch('{% url "verify_action_code" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ code: code })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.fpo_verified = true;
+                    modal.style.display = 'none';
+                    // Re-submit the form
+                    if (originalSubmitButton) {
+                        // Add a hidden input to simulate the button click if needed, 
+                        // but usually just form.submit() is enough if we don't care about which 'save' was clicked.
+                        // To be safe, we append the button name/value
+                        const hiddenInput = document.createElement('input');
+                        hiddenInput.type = 'hidden';
+                        hiddenInput.name = originalSubmitButton.name;
+                        hiddenInput.value = originalSubmitButton.value;
+                        form.appendChild(hiddenInput);
+                    }
+                    form.submit();
+                } else {
+                    messageDiv.style.color = 'red';
+                    messageDiv.innerText = data.message;
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerText = 'Confirmer l\'action';
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

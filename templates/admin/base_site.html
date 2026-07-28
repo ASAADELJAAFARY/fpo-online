@@ -1,0 +1,141 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ title }} | FPO Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: {
+                        50:  '#eff6ff',
+                        100: '#dbeafe',
+                        200: '#b3cffb',
+                        300: '#7cabf9',
+                        400: '#4f8af7',
+                        500: '#2563eb',
+                        600: '#1e4d8c',
+                        700: '#1b3a6b',
+                        800: '#152e54',
+                        900: '#0f2442',
+                        950: '#091830',
+                    },
+                    accent: {
+                        50:  '#fff5f5',
+                        100: '#fee2e2',
+                        200: '#fecaca',
+                        400: '#e04458',
+                        500: '#c8102e',
+                        600: '#991b1b',
+                        700: '#7f1d1d',
+                    },
+                    sand: {
+                        50:  '#fdf8f0',
+                        100: '#fcefd8',
+                        200: '#f8d9a4',
+                        300: '#f4bc68',
+                        400: '#e89830',
+                        500: '#c8730d',
+                        600: '#a85e0a',
+                    },
+                    surface: {
+                        light: '#f8f6f3',
+                        dark: '#0a0e17',
+                    }
+                },
+                fontFamily: {
+                    sans: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
+                },
+                boxShadow: {
+                    'card': '0 4px 20px rgba(0,0,0,0.06)',
+                    'card-hover': '0 12px 40px rgba(0,0,0,0.12)',
+                    'nav': '0 2px 24px rgba(0,0,0,0.08)',
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    /* N7iydo les styles dyal Django li ghadi n3awdo b Tailwind */
+    #header { padding: 0 !important; background: transparent !important; border: none !important; display: block !important; }
+    #branding, #user-tools { display: none !important; }
+
+    /* Customisation dyal Django Admin UI (Light Mode ghir howa) */
+    body {
+        font-family: 'Poppins', sans-serif !important;
+        background-color: #f8f6f3 !important; /* surface.light */
+        color: #334155 !important;
+    }
+
+    /* Breadcrumbs */
+    div.breadcrumbs {
+        background: white !important;
+        padding: 15px 40px !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        color: #64748b !important;
+        margin-bottom: 20px;
+    }
+    div.breadcrumbs a { color: #e89830 !important; font-weight: 600; }
+
+    /* Styles dyal les Tableaux w Forms */
+    .module h2, .module caption { background: #0f2442 !important; color: white !important; }
+    
+    /* Input w Buttons */
+    input[type=submit], .button {
+        background: #1e4d8c !important;
+        border-radius: 8px !important;
+        padding: 10px 20px !important;
+        color: white !important;
+        border: none !important;
+        transition: 0.3s !important;
+        cursor: pointer !important;
+    }
+    input[type=submit]:hover, .button:hover { background: #e89830 !important; }
+</style>
+{% endblock %}
+
+{% block header %}
+<div class="w-full bg-[#0f2442] px-6 py-4 flex flex-wrap items-center justify-between border-b-4 border-[#e89830] shadow-lg">
+    
+    <a href="{% url 'admin:index' %}" class="flex items-center gap-3 group" id="nav-brand" style="text-decoration: none;">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1e4d8c] to-[#4f8af7] flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-105 transition-all duration-200 border border-white/10">
+            <span class="text-white font-bold text-xs tracking-wider">FPO</span>
+        </div>
+        <div class="flex flex-col justify-center">
+            <div class="font-bold text-white text-[15px] leading-tight tracking-tight">FPO Online</div>
+            <div class="text-[10px] text-[#e89830] font-bold tracking-widest uppercase mt-0.5">Intelligent</div>
+        </div>
+    </a>
+
+    <div class="flex items-center gap-6 text-[12px] font-bold text-white mt-4 md:mt-0">
+        
+        {% if user.is_active and user.is_staff %}
+        <div class="uppercase tracking-wide">
+          BIENVENUE  <span class="text-[#e89830]">{{ user.first_name }} {{ user.last_name }}</span>
+        </div>
+        {% endif %}
+
+        {% if site_url %}
+        <a href="{{ site_url }}" class="hover:text-[#e89830] transition-colors uppercase">{% translate 'ACCUEIL DU SITE' %}</a>
+        {% endif %}
+
+        {% if user.has_usable_password %}
+        <a href="{% url 'admin:password_change' %}" class="hover:text-[#e89830] transition-colors uppercase">{% translate 'Modifier le mot de passe' %}</a>
+        {% endif %}
+
+        <form action="{% url 'admin:logout' %}" method="post" class="inline m-0 p-0">
+            {% csrf_token %}
+            <button type="submit" class="hover:text-[#e04458] transition-colors uppercase font-bold cursor-pointer bg-transparent border-none p-0 text-white">
+                {% translate 'Déconnexion' %}
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

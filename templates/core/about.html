@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% block title %}A propos{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="relative bg-gradient-to-br from-primary-800 via-primary-700 to-primary-900 py-24 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-20 -right-20 w-72 h-72 bg-sand-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-56 h-56 bg-primary-400/10 rounded-full blur-2xl"></div>
+
+        <div class="absolute inset-0"
+             style="background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+                    background-size: 30px 30px;">
+        </div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-sand-300 text-sm font-medium backdrop-blur-sm mb-6">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Plateforme intelligente universitaire
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+            A propos de <span class="text-sand-300">FPO Online Intelligent</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-blue-100/70 text-lg leading-relaxed">
+            Une plateforme moderne dédiée aux étudiants de la Faculté Polydisciplinaire d’Ouarzazate,
+            intégrant ressources pédagogiques, organisation universitaire et assistant intelligent.
+        </p>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="py-24 bg-white dark:bg-gray-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Mission -->
+      <div class="max-w-4xl mx-auto text-center mb-24">
+
+            <!-- Left -->
+            <div class="reveal-left">
+
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sand-50 dark:bg-sand-600/10 text-sand-600 dark:text-sand-400 text-sm font-medium mb-5">
+                    <i data-lucide="target" class="w-4 h-4"></i>
+                    Notre mission
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-bold text-primary-900 dark:text-white mb-6 leading-tight">
+                    Une expérience universitaire plus simple et intelligente
+                </h2>
+
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-5">
+                    FPO Online Intelligent est une plateforme numérique développée pour améliorer
+                    l’accès aux ressources universitaires et faciliter la vie des étudiants
+                    de la Faculté Polydisciplinaire d’Ouarzazate.
+                </p>
+
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-5">
+                    Les étudiants peuvent consulter les cours, TD, TP, examens,
+                    calendriers universitaires et différentes informations académiques
+                    dans une interface moderne, rapide et accessible.
+                </p>
+
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    La plateforme intègre également un chatbot intelligent capable
+                    de répondre aux questions liées aux filières, inscriptions,
+                    modules, examens et informations universitaires.
+                </p>
+
+            </div>
+
+            <!-- Right -->
+            
+
+        </div>
+
+        <!-- FEATURES -->
+        <div class="mb-24">
+
+            <div class="text-center mb-14">
+
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-300 text-sm font-medium mb-4">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    Fonctionnalités
+                </span>
+
+                <h2 class="text-3xl font-bold text-primary-900 dark:text-white mb-4">
+                    Une plateforme pensée pour les étudiants
+                </h2>
+
+                <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+                    Plusieurs outils modernes réunis dans une seule plateforme universitaire.
+                </p>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+                <!-- Card -->
+                <div class="premium-card p-7 reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-900/20 flex items-center justify-center mb-5">
+                        <i data-lucide="book-open" class="w-7 h-7 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+
+                    <h3 class="font-bold text-primary-900 dark:text-white text-lg mb-3">
+                        Ressources pédagogiques
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Consultation rapide des cours, TD, TP et examens universitaires.
+                    </p>
+                </div>
+
+                <!-- Card -->
+                <div class="premium-card p-7 reveal delay-1">
+                    <div class="w-14 h-14 rounded-2xl bg-sand-50 dark:bg-sand-600/10 flex items-center justify-center mb-5">
+                        <i data-lucide="calendar-days" class="w-7 h-7 text-sand-600 dark:text-sand-400"></i>
+                    </div>
+
+                    <h3 class="font-bold text-primary-900 dark:text-white text-lg mb-3">
+                        Calendrier universitaire
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Organisation simplifiée avec accès aux événements et dates importantes.
+                    </p>
+                </div>
+
+                <!-- Card -->
+                <div class="premium-card p-7 reveal delay-2">
+                    <div class="w-14 h-14 rounded-2xl bg-green-50 dark:bg-green-900/10 flex items-center justify-center mb-5">
+                        <i data-lucide="message-circle" class="w-7 h-7 text-green-600 dark:text-green-400"></i>
+                    </div>
+
+                    <h3 class="font-bold text-primary-900 dark:text-white text-lg mb-3">
+                        Chatbot intelligent
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Réponses instantanées aux questions liées à la FPO et aux études.
+                    </p>
+                </div>
+
+                <!-- Card -->
+                <div class="premium-card p-7 reveal delay-3">
+                    <div class="w-14 h-14 rounded-2xl bg-accent-50 dark:bg-accent-600/10 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-accent-600 dark:text-accent-400"></i>
+                    </div>
+
+                    <h3 class="font-bold text-primary-900 dark:text-white text-lg mb-3">
+                        Interface moderne
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Design responsive optimisé pour ordinateur, tablette et mobile.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VALUES -->
+        <div>
+
+            <div class="text-center mb-14">
+
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sand-50 dark:bg-sand-600/10 text-sand-600 dark:text-sand-400 text-sm font-medium mb-4">
+                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                    Nos valeurs
+                </span>
+
+                <h2 class="text-3xl font-bold text-primary-900 dark:text-white">
+                    Ce qui nous motive
+                </h2>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <div class="premium-card p-8 text-center reveal">
+
+                    <div class="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-900/20 flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="unlock" class="w-8 h-8 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+
+                    <h3 class="font-bold text-primary-900 dark:text-white mb-3">
+                        Accessibilité
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Faciliter l’accès aux informations universitaires à tout moment.
+                    </p>
+
+                </div>
+
+                <div class="premium-card p-8 text-center reveal delay-1">
+
+                    <div class="w-16 h-16 rounded-2xl bg-sand-50 dark:bg-sand-600/10 flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="sparkles" class="w-8 h-8 text-sand-600 dark:text-sand-400"></i>
+                    </div>
+
+                    <h3 class="font-bold text-primary-900 dark:text-white mb-3">
+                        Innovation
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Utiliser les technologies modernes pour améliorer l’expérience étudiante.
+                    </p>
+
+                </div>
+
+                <div class="premium-card p-8 text-center reveal delay-2">
+
+                    <div class="w-16 h-16 rounded-2xl bg-accent-50 dark:bg-accent-600/10 flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="users" class="w-8 h-8 text-accent-600 dark:text-accent-400"></i>
+                    </div>
+
+                    <h3 class="font-bold text-primary-900 dark:text-white mb-3">
+                        Communauté
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Créer un environnement numérique utile pour tous les étudiants FPO.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
